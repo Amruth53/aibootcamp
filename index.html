@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro-Neon Snake Arcade | Premium Gaming Experience</title>
+    <meta name="description" content="Experience a fully functional, high-fidelity classic Snake game with retro-neon aesthetics, synthesized audio, multiple game modes, custom skins, and power-ups. Play now for free!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-glow"></div>
+    <div class="container">
+        <header class="app-header">
+            <h1 class="logo">NEON<span class="logo-accent">SNAKE</span></h1>
+            <p class="subtitle">PREMIUM RETRO-MODERN ARCADE</p>
+        </header>
+
+        <main class="game-layout">
+            <!-- Left Panel: Customization & Modes -->
+            <section class="panel glass-panel left-panel">
+                <div class="panel-section">
+                    <h2 class="section-title">GAME MODES</h2>
+                    <div class="modes-grid">
+                        <button class="mode-btn active" id="mode-classic" data-mode="classic">
+                            <span class="mode-icon">🟢</span>
+                            <span class="mode-name">Classic</span>
+                            <span class="mode-desc">Standard rules, endless play</span>
+                        </button>
+                        <button class="mode-btn" id="mode-obstacles" data-mode="obstacles">
+                            <span class="mode-icon">🧱</span>
+                            <span class="mode-name">Obstacles</span>
+                            <span class="mode-desc">Avoid random barriers</span>
+                        </button>
+                        <button class="mode-btn" id="mode-speed" data-mode="speed">
+                            <span class="mode-icon">⚡</span>
+                            <span class="mode-name">Speed Run</span>
+                            <span class="mode-desc">Gradually accelerating food decay</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2 class="section-title">SNAKE SKINS</h2>
+                    <div class="skins-grid">
+                        <button class="skin-btn active" id="skin-neon" data-skin="neon">
+                            <span class="skin-preview neon-preview"></span>
+                            Neon Green
+                        </button>
+                        <button class="skin-btn" id="skin-cyber" data-skin="cyber">
+                            <span class="skin-preview cyber-preview"></span>
+                            Cyberpunk
+                        </button>
+                        <button class="skin-btn" id="skin-gold" data-skin="gold">
+                            <span class="skin-preview gold-preview"></span>
+                            Gold Rush
+                        </button>
+                        <button class="skin-btn" id="skin-rainbow" data-skin="rainbow">
+                            <span class="skin-preview rainbow-preview"></span>
+                            Rainbow Rave
+                        </button>
+                    </div>
+                </div>
+
+                <div class="panel-section audio-settings">
+                    <h2 class="section-title">AUDIO</h2>
+                    <div class="audio-control-row">
+                        <span class="audio-label">FX Synth</span>
+                        <button class="toggle-btn" id="btn-sound-toggle" aria-label="Toggle Sound Effects">ON</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Center Panel: The Game Canvas & Viewport -->
+            <section class="game-viewport">
+                <div class="canvas-container">
+                    <canvas id="game-canvas" width="600" height="600"></canvas>
+                    
+                    <!-- Screens / Overlays -->
+                    <div class="overlay" id="start-overlay">
+                        <div class="overlay-content">
+                            <div class="animated-icon">🎮</div>
+                            <h3 class="overlay-title">Ready to Grid?</h3>
+                            <p class="overlay-text">Navigate with Arrow keys, WASD, or the D-Pad below. Eat apples and power-ups while avoiding walls and yourself.</p>
+                            <button class="btn btn-primary" id="btn-start">START GAME</button>
+                        </div>
+                    </div>
+
+                    <div class="overlay hidden" id="pause-overlay">
+                        <div class="overlay-content">
+                            <h3 class="overlay-title">PAUSED</h3>
+                            <p class="overlay-text">Take a breather, the neon grid awaits.</p>
+                            <button class="btn btn-primary" id="btn-resume">RESUME</button>
+                        </div>
+                    </div>
+
+                    <div class="overlay hidden" id="gameover-overlay">
+                        <div class="overlay-content">
+                            <div class="animated-icon red-glow">💀</div>
+                            <h3 class="overlay-title">SYSTEM CRASH</h3>
+                            <div class="final-stats">
+                                <p>Score: <span id="final-score" class="highlight">0</span></p>
+                                <p>Apples: <span id="final-apples" class="highlight">0</span></p>
+                                <p>Time Survived: <span id="final-time" class="highlight">0s</span></p>
+                            </div>
+                            <button class="btn btn-primary" id="btn-restart">RESTART SYSTEM</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls & Mobile Touch Panel -->
+                <div class="controls-overlay">
+                    <div class="control-key-help">
+                        <span class="key-tag">W / ↑</span>
+                        <span class="key-tag">A / ←</span>
+                        <span class="key-tag">S / ↓</span>
+                        <span class="key-tag">D / →</span>
+                        <span class="key-tag">SPACE (Pause)</span>
+                    </div>
+                    
+                    <!-- Touch D-Pad -->
+                    <div class="dpad-container" id="dpad">
+                        <button class="dpad-btn dpad-up" id="dpad-up" aria-label="Move Up">▲</button>
+                        <button class="dpad-btn dpad-left" id="dpad-left" aria-label="Move Left">◀</button>
+                        <div class="dpad-center"></div>
+                        <button class="dpad-btn dpad-right" id="dpad-right" aria-label="Move Right">▶</button>
+                        <button class="dpad-btn dpad-down" id="dpad-down" aria-label="Move Down">▼</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Leaderboard, Stats, Power-up Trackers -->
+            <section class="panel glass-panel right-panel">
+                <div class="panel-section">
+                    <h2 class="section-title">LIVE SYSTEMS</h2>
+                    <div class="stats-container">
+                        <div class="stat-box">
+                            <span class="stat-name">SCORE</span>
+                            <span class="stat-value font-mono" id="stat-score">0000</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-name">HIGH SCORE</span>
+                            <span class="stat-value font-mono highlight-gold" id="stat-highscore">0000</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-name">TIME ACTIVE</span>
+                            <span class="stat-value font-mono" id="stat-time">00:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2 class="section-title">ACTIVE BUFFS</h2>
+                    <div class="buffs-list">
+                        <div class="buff-item inactive" id="buff-shield">
+                            <div class="buff-info">
+                                <span class="buff-color blue"></span>
+                                <span class="buff-name">Nano Shield</span>
+                            </div>
+                            <div class="buff-timer-bar-wrapper">
+                                <div class="buff-timer-bar blue-bg" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="buff-item inactive" id="buff-speed">
+                            <div class="buff-info">
+                                <span class="buff-color yellow"></span>
+                                <span class="buff-name">Haste Multiplier</span>
+                            </div>
+                            <div class="buff-timer-bar-wrapper">
+                                <div class="buff-timer-bar yellow-bg" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="buff-item inactive" id="buff-slow">
+                            <div class="buff-info">
+                                <span class="buff-color green"></span>
+                                <span class="buff-name">Time Dilator</span>
+                            </div>
+                            <div class="buff-timer-bar-wrapper">
+                                <div class="buff-timer-bar green-bg" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2 class="section-title">GRID LEGEND</h2>
+                    <div class="legend-list">
+                        <div class="legend-item">
+                            <span class="legend-color apple"></span>
+                            <span class="legend-name">Neon Apple (+10 Score)</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color golden"></span>
+                            <span class="legend-name">Golden Apple (+30 Score)</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color shield"></span>
+                            <span class="legend-name">Nano Shield (Wall Crash Protect)</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color fast"></span>
+                            <span class="legend-name">Haste Boost (2x Points & Speed)</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color slow"></span>
+                            <span class="legend-name">Time Dilator (Slowing Matrix)</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>&copy; 2026 NeonSnake Arcade. Programmed with pride.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
