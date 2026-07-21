@@ -1,11 +1,9 @@
-/* CSS Custom Variables for Premium Aesthetic */
 :root {
     --bg-color: #0b0813;
     --panel-bg: rgba(16, 12, 28, 0.65);
     --border-color: rgba(255, 255, 255, 0.06);
     --border-active: rgba(255, 255, 255, 0.2);
     
-    /* Neon Colors */
     --neon-green: #39ff14;
     --neon-green-glow: rgba(57, 255, 20, 0.35);
     --neon-purple: #bd00ff;
@@ -17,16 +15,13 @@
     --neon-red: #ff3366;
     --neon-red-glow: rgba(255, 51, 102, 0.35);
     
-    /* Fonts */
     --font-primary: 'Outfit', sans-serif;
     --font-mono: 'Share Tech Mono', monospace;
     
-    /* Animation speed */
     --trans-fast: 0.15s ease;
     --trans-normal: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
-/* Global Reset & Base Setup */
 * {
     margin: 0;
     padding: 0;
@@ -45,7 +40,6 @@ body {
     overflow-x: hidden;
 }
 
-/* Dynamic Ambient Glow */
 .bg-glow {
     position: fixed;
     top: 50%;
@@ -70,7 +64,6 @@ body {
     }
 }
 
-/* Scrollbars */
 ::-webkit-scrollbar {
     width: 6px;
 }
@@ -124,7 +117,6 @@ body {
     text-shadow: 0 0 5px rgba(164, 150, 204, 0.3);
 }
 
-/* Main Layout Grid */
 .game-layout {
     display: grid;
     grid-template-columns: 300px 1fr 300px;
@@ -133,7 +125,6 @@ body {
     align-items: start;
 }
 
-/* Glassmorphism Panel styles */
 .glass-panel {
     background: var(--panel-bg);
     backdrop-filter: blur(12px);
@@ -479,7 +470,6 @@ body {
     transform: translateY(-2px);
 }
 
-/* Keyboard Helpers and Virtual D-Pad styling */
 .controls-overlay {
     width: 100%;
     display: flex;
@@ -505,7 +495,6 @@ body {
     color: #a496cc;
 }
 
-/* Touch D-Pad Layout */
 .dpad-container {
     display: grid;
     grid-template-columns: repeat(3, 50px);
@@ -570,7 +559,6 @@ body {
     border-radius: 4px 4px 8px 8px;
 }
 
-/* Right Panel: Stats & Live system tracker */
 .stats-container {
     display: flex;
     flex-direction: column;
@@ -609,7 +597,6 @@ body {
     text-shadow: 0 0 8px var(--neon-gold-glow);
 }
 
-/* Buffs / Active Timers styling */
 .buffs-list {
     display: flex;
     flex-direction: column;
@@ -674,7 +661,6 @@ body {
 .yellow-bg { background: var(--neon-gold); box-shadow: 0 0 4px var(--neon-gold); }
 .green-bg { background: var(--neon-green); box-shadow: 0 0 4px var(--neon-green); }
 
-/* Legend section styling */
 .legend-list {
     display: flex;
     flex-direction: column;
@@ -702,7 +688,6 @@ body {
 .legend-color.fast { background: var(--neon-purple); box-shadow: 0 0 4px var(--neon-purple); }
 .legend-color.slow { background: #39ff14; box-shadow: 0 0 4px #39ff14; }
 
-/* App Footer styling */
 .app-footer {
     text-align: center;
     padding: 10px 0;
@@ -712,7 +697,6 @@ body {
     margin-top: auto;
 }
 
-/* Responsive Breakpoints */
 @media (max-width: 1100px) {
     .game-layout {
         grid-template-columns: 1fr;

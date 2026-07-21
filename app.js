@@ -1,9 +1,3 @@
-/**
- * NeonSnake Arcade - Premium Web Game Engine
- * Features: Web Audio synthesis, particle effects, game modes, snake skins, high-score memory.
- */
-
-// --- Audio Synthesizer Engine (Web Audio API) ---
 class AudioSynth {
     constructor() {
         this.ctx = null;
@@ -124,7 +118,6 @@ class AudioSynth {
         this.init();
         const now = this.ctx.currentTime;
 
-        // Custom retro crash sound (Low pitch drop with filter/distortion effect)
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
         osc.connect(gain);
@@ -144,7 +137,6 @@ class AudioSynth {
 
 const audio = new AudioSynth();
 
-// --- Particle System ---
 class Particle {
     constructor(x, y, color) {
         this.x = x;
@@ -183,7 +175,6 @@ class Particle {
     }
 }
 
-// --- Game Engine Class ---
 class Game {
     constructor() {
         this.canvas = document.getElementById('game-canvas');
@@ -233,11 +224,9 @@ class Game {
     }
 
     bindEvents() {
-        // Keyboard controls
         window.addEventListener('keydown', (e) => {
             const key = e.key.toUpperCase();
             
-            // Prevent browser scrolling with arrow keys / space
             if (['ARROWUP', 'ARROWDOWN', 'ARROWLEFT', 'ARROWRIGHT', ' '].includes(e.key)) {
                 e.preventDefault();
             }
@@ -253,7 +242,6 @@ class Game {
             }
         });
 
-        // Touch Control D-Pad
         const dpadIds = {
             'dpad-up': 'UP',
             'dpad-down': 'DOWN',
@@ -278,7 +266,6 @@ class Game {
             });
         });
 
-        // Menu Overlays Action buttons
         document.getElementById('btn-start').addEventListener('click', () => {
             audio.playClick();
             this.startGame();
@@ -315,7 +302,6 @@ class Game {
             });
         });
 
-        // Skin Customization
         document.querySelectorAll('.skin-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 audio.playClick();
@@ -326,7 +312,6 @@ class Game {
             });
         });
 
-        // Sound Toggle
         const soundBtn = document.getElementById('btn-sound-toggle');
         soundBtn.addEventListener('click', () => {
             audio.toggle(!audio.enabled);
@@ -356,7 +341,6 @@ class Game {
         this.particles = [];
         this.obstacles = [];
 
-        // Clear Buffs
         Object.keys(this.buffs).forEach(key => {
             this.buffs[key].active = false;
             this.buffs[key].duration = 0;
@@ -370,12 +354,10 @@ class Game {
         this.gameState = 'PLAYING';
         this.updateStatsUI();
 
-        // Hide overlays
         document.getElementById('start-overlay').classList.add('hidden');
         document.getElementById('pause-overlay').classList.add('hidden');
         document.getElementById('gameover-overlay').classList.add('hidden');
 
-        // Request animation loop
         this.lastTime = performance.now();
         this.tickAccumulator = 0;
         requestAnimationFrame((t) => this.gameLoop(t));
@@ -399,7 +381,6 @@ class Game {
         this.gameState = 'GAMEOVER';
         audio.playCrash();
 
-        // Update score leaderboard
         if (this.score > this.highScore) {
             this.highScore = this.score;
             localStorage.setItem('neonSnake_highScore', this.highScore);
@@ -478,44 +459,38 @@ class Game {
             attempts++;
         }
 
-        // Fallback to normal apple on free space if loop fails
         if (!newFood) {
             newFood = { x: 1, y: 1, type: 'apple' };
         }
 
         this.food = newFood;
-        this.foodSpawnTimer = 0; // Reset timer for decay mode
+        this.foodSpawnTimer = 0; 
     }
 
-    // Main Game Loop running at screen refresh rate
     gameLoop(time) {
         if (this.gameState !== 'PLAYING') return;
 
         const delta = time - this.lastTime;
         this.lastTime = time;
 
-        // Track survival duration
         this.elapsedTime = Date.now() - this.startTime;
         this.updateTimeUI();
 
-        // Update active timers for buffs
         this.updateBuffTimers(delta);
 
-        // Speed run food decaying logic
         if (this.gameMode === 'speed' && this.food) {
             this.foodSpawnTimer += delta;
             if (this.foodSpawnTimer >= this.foodLifetime) {
-                this.generateFood(); // Respawn food if expired
+                this.generateFood(); 
                 audio.playClick();
             }
         }
 
-        // Adjust velocity ticks based on current speed modifiers
         let tickRate = this.baseSpeed;
         if (this.buffs.speed.active) {
-            tickRate *= 0.6; // Speed up tick interval (faster gameplay)
+            tickRate *= 0.6; 
         } else if (this.buffs.slow.active) {
-            tickRate *= 1.5; // Slow down tick interval (slower gameplay)
+            tickRate *= 1.5; 
         }
 
         this.tickAccumulator += delta;
@@ -525,7 +500,6 @@ class Game {
             this.tickAccumulator -= tickRate;
         }
 
-        // Smooth animations for particles
         this.particles.forEach((p, idx) => {
             p.update();
             if (p.alpha <= 0) {
@@ -533,7 +507,6 @@ class Game {
             }
         });
 
-        // Draw Frame
         this.draw();
 
         requestAnimationFrame((t) => this.gameLoop(t));
@@ -543,13 +516,11 @@ class Game {
         this.direction = this.nextDirection;
         const head = { ...this.snake[0] };
 
-        // Determine future head coordinates
         if (this.direction === 'UP') head.y -= 1;
         if (this.direction === 'DOWN') head.y += 1;
         if (this.direction === 'LEFT') head.x -= 1;
         if (this.direction === 'RIGHT') head.x += 1;
 
-        // Collision Checks
         const wallCollision = head.x < 0 || head.x >= this.gridSize || head.y < 0 || head.y >= this.gridSize;
         const selfCollision = this.snake.some((seg, idx) => idx > 0 && seg.x === head.x && seg.y === head.y);
         const obstacleCollision = this.obstacles.some(obs => obs.x === head.x && obs.y === head.y);
@@ -562,7 +533,6 @@ class Game {
                 audio.playDebuff();
                 this.spawnShieldFlash();
                 
-                // Reposition / Bounce back inside the arena safely if wall crash
                 if (wallCollision) {
                     if (this.direction === 'UP') head.y = 0;
                     if (this.direction === 'DOWN') head.y = this.gridSize - 1;
@@ -575,15 +545,12 @@ class Game {
             }
         }
 
-        // Move the head of the snake
         this.snake.unshift(head);
 
-        // Eating check
         if (head.x === this.food.x && head.y === this.food.y) {
             this.eatFood();
             this.generateFood();
         } else {
-            // Keep length standard
             this.snake.pop();
         }
     }
@@ -591,7 +558,7 @@ class Game {
     eatFood() {
         this.applesEaten++;
         let scoreIncrement = 10;
-        let pColor = '#39ff14'; // Green particle default
+        let pColor = '#39ff14'; 
 
         switch (this.food.type) {
             case 'apple':
@@ -616,22 +583,19 @@ class Game {
                 break;
         }
 
-        // Score modifiers
         if (this.buffs.speed.active) {
-            scoreIncrement *= 2; // Double points during speed haste
+            scoreIncrement *= 2; 
         }
 
         this.score += scoreIncrement;
         this.updateStatsUI();
 
-        // Spawn explosion particles
         const pixelX = this.food.x * this.cellSize + this.cellSize / 2;
         const pixelY = this.food.y * this.cellSize + this.cellSize / 2;
         for (let i = 0; i < 20; i++) {
             this.particles.push(new Particle(pixelX, pixelY, pColor));
         }
 
-        // Speed Run mode acceleration logic
         if (this.gameMode === 'speed' && this.applesEaten % this.applesUntilSpeedup === 0) {
             this.baseSpeed = Math.max(70, this.baseSpeed - 10);
         }
@@ -639,7 +603,6 @@ class Game {
 
     activateBuff(type) {
         audio.playBuff();
-        // Deactivate conflicting speed buffs
         if (type === 'speed') {
             this.buffs.slow.active = false;
             this.buffs.slow.duration = 0;
@@ -661,7 +624,6 @@ class Game {
                 buff.duration -= delta;
                 const ratio = Math.max(0, (buff.duration / buff.maxDuration) * 100);
                 
-                // Update UI bar width
                 const bar = document.querySelector(`#buff-${key} .buff-timer-bar`);
                 if (bar) bar.style.width = `${ratio}%`;
 
@@ -678,7 +640,6 @@ class Game {
         this.ctx.fillStyle = 'rgba(0, 240, 255, 0.4)';
         this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
         
-        // Spawn ring particles
         for (let i = 0; i < 30; i++) {
             const angle = (i / 30) * Math.PI * 2;
             const px = (this.snake[0].x * this.cellSize) + this.cellSize / 2;
@@ -690,14 +651,11 @@ class Game {
         }
     }
 
-    // --- RENDER METHODS ---
 
     draw() {
-        // Clear canvas
         this.ctx.fillStyle = '#050308';
         this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
 
-        // Draw background grid lines (Premium dark grid)
         this.ctx.strokeStyle = 'rgba(255, 255, 255, 0.015)';
         this.ctx.lineWidth = 1;
         for (let i = 0; i < this.gridSize; i++) {
@@ -712,20 +670,16 @@ class Game {
             this.ctx.stroke();
         }
 
-        // Draw Obstacles
         this.obstacles.forEach(obs => {
             this.drawObstacle(obs.x, obs.y);
         });
 
-        // Draw Food
         if (this.food) {
             this.drawFood();
         }
 
-        // Draw Snake
         this.drawSnake();
 
-        // Draw Particles
         this.particles.forEach(p => p.draw(this.ctx));
     }
 
@@ -772,9 +726,7 @@ class Game {
             this.ctx.shadowColor = colorSettings.glow;
             this.ctx.fillStyle = colorSettings.fill;
 
-            // Draw Head vs Body
             if (index === 0) {
-                // Head (Draw rounded corners or circle based on heading direction)
                 this.ctx.beginPath();
                 this.ctx.roundRect(px + 1, py + 1, this.cellSize - 2, this.cellSize - 2, 8);
                 this.ctx.fill();
@@ -805,7 +757,6 @@ class Game {
                 this.ctx.arc(eye2.x, eye2.y, 2.5, 0, Math.PI * 2);
                 this.ctx.fill();
             } else {
-                // Body Segment (slighter border/gradient glow)
                 const shrink = Math.min(4, index * 0.15); // Taper tail size slightly for premium feel
                 this.ctx.beginPath();
                 this.ctx.roundRect(
@@ -853,7 +804,6 @@ class Game {
         this.ctx.shadowColor = glow;
         this.ctx.fillStyle = color;
 
-        // Draw beautiful pulsing circular food
         const sizeOffset = Math.sin(Date.now() / 200) * 1.5;
         this.ctx.beginPath();
         this.ctx.arc(
@@ -865,7 +815,6 @@ class Game {
         );
         this.ctx.fill();
 
-        // Draw inner gloss highlight
         this.ctx.shadowBlur = 0;
         this.ctx.fillStyle = 'rgba(255,255,255,0.7)';
         this.ctx.beginPath();
@@ -878,7 +827,6 @@ class Game {
         );
         this.ctx.fill();
 
-        // For Speed Run mode, render a circular progress dial around decaying food
         if (this.gameMode === 'speed') {
             const timeLeft = Math.max(0, this.foodLifetime - this.foodSpawnTimer);
             const ratio = timeLeft / this.foodLifetime;
@@ -915,7 +863,6 @@ class Game {
         this.ctx.fill();
         this.ctx.stroke();
 
-        // Cross pattern inside obstacle
         this.ctx.shadowBlur = 0;
         this.ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
         this.ctx.lineWidth = 1.5;
@@ -933,7 +880,6 @@ class Game {
         this.draw();
     }
 
-    // --- UI UPDATERS ---
 
     updateStatsUI() {
         document.getElementById('stat-score').textContent = String(this.score).padStart(4, '0');
@@ -950,10 +896,8 @@ class Game {
         document.getElementById('stat-time').textContent = `${mins}:${secs}`;
     }
 
-    // --- HELPER METHODS ---
 
     interpolateColor(color1, color2, factor) {
-        // Simple hex colors parsing
         const r1 = parseInt(color1.substring(1, 3), 16);
         const g1 = parseInt(color1.substring(3, 5), 16);
         const b1 = parseInt(color1.substring(5, 7), 16);
@@ -970,7 +914,6 @@ class Game {
     }
 }
 
-// Initial draw grid on page load
 window.addEventListener('DOMContentLoaded', () => {
     const game = new Game();
     game.drawGridOverlay();
